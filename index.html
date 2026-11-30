@@ -1,0 +1,1005 @@
+<!DOCTYPE html>
+<html lang="uk" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Viazovska — SMM, візуальний стиль та контент</title>
+  <meta name="description" content="Viazovska — креативний SMM, арт-дирекшн та візуальна ідентичність для брендів. Послуги, кейси та форма для зв’язку.">
+  <meta name="theme-color" content="#F4C2E7">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Viazovska — SMM, візуальний стиль та контент">
+  <meta property="og:description" content="Креативний SMM, арт-дирекшн та візуальна ідентичність для брендів.">
+  <meta property="og:locale" content="uk_UA">
+
+  <!-- Favicon (inline SVG, no extra file needed) -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23F4C2E7'/%3E%3Ctext x='50' y='70' font-size='64' text-anchor='middle' font-family='Georgia,serif' font-style='italic' fill='%23111'%3EV%3C/text%3E%3C/svg%3E">
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts: Cormorant Garamond (Calligraphy Italic), Inter (Minimalist Lowercase), Permanent Marker / Caveat (Hand-drawn Signature), Anton / Syne (Grunge Display) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@700&family=Cormorant+Garamond:ital,wght@0,400;1,300;1,400;1,600&family=Inter:wght@300;400;500;600;700&family=Permanent+Marker&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            zinePink: '#F4C2E7',
+            zinePinkLight: '#F9DCF2',
+            zineBlack: '#111111',
+            zineGray: '#8E8E93',
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serifItalic: ['"Cormorant Garamond"', 'serif'],
+            marker: ['"Permanent Marker"', 'cursive'],
+            display: ['Anton', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Custom Zine & Editorial Micro-Styles */
+    body {
+      background-color: #FFFFFF;
+      color: #111111;
+      overflow-x: hidden;
+    }
+
+    ::selection {
+      background: #F4C2E7;
+      color: #111111;
+    }
+
+    /* Calligraphic oversized headers bleeding from edges */
+    .calligraphy-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-weight: 300;
+      line-height: 0.78;
+      letter-spacing: -0.03em;
+      user-select: none;
+    }
+
+    /* Handwritten Viazovska Signature Effect */
+    .viazovska-sign {
+      font-family: 'Permanent Marker', cursive;
+      letter-spacing: -0.04em;
+      transform: rotate(-2.5deg);
+      display: inline-block;
+    }
+
+    /* Halftone / Dithered Photo Filter for Zine Collage */
+    .zine-photo {
+      filter: contrast(1.08) saturate(0.92);
+      transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), filter 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .zine-photo:hover {
+      transform: scale(1.03) rotate(0deg) !important;
+      filter: contrast(1.12) saturate(1.05);
+      z-index: 30;
+      box-shadow: 0 20px 35px -10px rgba(0, 0, 0, 0.18);
+    }
+
+    /* Halftone dot overlay */
+    .halftone-dots {
+      background-image: radial-gradient(rgba(17, 17, 17, 0.25) 1px, transparent 0);
+      background-size: 4px 4px;
+    }
+
+    /* Pink ASCII Pixel Grid Background */
+    .ascii-pink-bg {
+      font-family: monospace;
+      color: #F4C2E7;
+      line-height: 0.95;
+      letter-spacing: 0.15em;
+      user-select: none;
+      pointer-events: none;
+    }
+
+    /* Distressed Grunge Text Effect */
+    .distressed-text {
+      font-family: 'Anton', sans-serif;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+      background: repeating-linear-gradient(
+        0deg,
+        #1a1a1a,
+        #1a1a1a 2px,
+        #3a3a3a 2px,
+        #3a3a3a 3px
+      );
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      opacity: 0.88;
+    }
+
+    /* Washi tape / masking tape accent */
+    .tape-strip {
+      background: rgba(244, 194, 231, 0.65);
+      backdrop-filter: blur(2px);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    }
+
+    /* Floating slow animation for 3D chrome star */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-10px) rotate(6deg); }
+    }
+    .animate-star {
+      animation: floatSlow 7s ease-in-out infinite;
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FFFFFF;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #F4C2E7;
+      border-radius: 999px;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased relative selection:bg-zinePink">
+
+  <!-- TOP NAVIGATION / FLOATING EDITORIAL HEADER -->
+  <header class="fixed top-0 left-0 right-0 z-40 px-5 sm:px-10 py-4 flex items-center justify-between bg-white/80 backdrop-blur-md border-b border-black/5">
+    <a href="#top" class="viazovska-sign text-xl sm:text-2xl text-zineBlack hover:opacity-75 transition">
+      Viazovska
+    </a>
+
+    <nav class="hidden md:flex items-center gap-7 text-xs sm:text-sm font-light tracking-tight text-neutral-700">
+      <a href="#first" class="hover:text-black hover:bg-zinePink/60 px-2 py-0.5 rounded transition">01. філософія</a>
+      <a href="#second" class="hover:text-black hover:bg-zinePink/60 px-2 py-0.5 rounded transition">02. фільтр трендів</a>
+      <a href="#third" class="hover:text-black hover:bg-zinePink/60 px-2 py-0.5 rounded transition">03. послуги</a>
+      <a href="#fourth" class="hover:text-black hover:bg-zinePink/60 px-2 py-0.5 rounded transition">04. кейси</a>
+    </nav>
+
+    <a href="#contact" class="text-xs sm:text-sm font-normal px-3.5 py-1.5 rounded-full bg-zinePink/80 hover:bg-zinePink text-zineBlack transition shadow-sm">
+      поговоримо?
+    </a>
+  </header>
+
+  <!-- =========================================================
+       HERO SECTION (Inspired by Slide 1 Cover)
+  ========================================================== -->
+  <section id="top" class="relative min-h-screen pt-24 pb-12 px-5 sm:px-10 flex flex-col justify-between overflow-hidden border-b border-black/10">
+    
+    <!-- Right-side Pink ASCII Art Pattern (Signature background detail from Slide 1 & 7) -->
+    <pre aria-hidden="true" class="ascii-pink-bg hidden sm:block absolute top-14 right-0 text-[10px] md:text-xs opacity-75 text-right pr-2 z-0">
+      .:'  '::.  .::'
+    .::' .::'  .::'  ..
+  .::' .::'  .::'  .::::.
+ ::'  ::'   ::'   ::'  '::
+::   ::    ::    ::     ::
+::.  '::.  '::.  '::. .::'
+ '::.  '::.  '::.  '::::'
+   '::.  '::.  '::.  ''
+      .:'  '::.  .::'
+    .::' .::'  .::'  ..
+  .::' .::'  .::'  .::::.
+ ::'  ::'   ::'   ::'  '::
+::   ::    ::    ::     ::
+::.  '::.  '::.  '::. .::'
+    </pre>
+
+    <!-- Dithered / Halftone Graphic Backdrop (Cat / Editorial Silhouette) -->
+    <div class="absolute inset-0 flex items-center justify-center pointer-events-none z-0 opacity-20 sm:opacity-25">
+      <div class="relative w-[340px] sm:w-[480px] md:w-[560px] h-[440px] sm:h-[580px] overflow-hidden rounded-3xl">
+        <img 
+          src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=900&q=80" 
+          alt="Dithered editorial cat texture"
+          onerror="this.src='https://placehold.co/600x700/eeeeee/111111?text=VIAZOVSKA+ZINE'"
+          class="w-full h-full object-cover grayscale contrast-200 brightness-110"
+        />
+        <div class="absolute inset-0 halftone-dots"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-white via-transparent to-white"></div>
+      </div>
+    </div>
+
+    <!-- Top Micro-Row -->
+    <div class="relative z-10 flex justify-between items-start max-w-6xl mx-auto w-full pt-4">
+      <div class="text-xs sm:text-sm font-light text-neutral-600 tracking-wide">
+        smm-маркетинг • арт-дирекшн • візуальні сенси
+      </div>
+      <div class="text-xs sm:text-sm font-light text-neutral-800">
+        поговоримо?
+      </div>
+    </div>
+
+    <!-- Centerpiece Collage Composition -->
+    <div class="relative z-10 max-w-5xl mx-auto w-full my-auto py-10 flex flex-col items-center">
+      
+      <!-- First Pink Highlight Bar (Left-aligned like Slide 1) -->
+      <div class="self-start sm:ml-8 md:ml-16 mb-6 sm:mb-8">
+        <div class="inline-block bg-zinePink px-4 sm:px-7 py-2 sm:py-3 rounded-sm shadow-xs">
+          <h1 class="text-2xl sm:text-4xl md:text-5xl font-light tracking-tight text-zineBlack lowercase">
+            що таке сильний smm?
+          </h1>
+        </div>
+      </div>
+
+      <!-- Center Hand-drawn Signature Logo -->
+      <div class="my-2 sm:my-4 text-center relative">
+        <span class="viazovska-sign text-6xl sm:text-8xl md:text-9xl text-zineBlack select-none drop-shadow-xs">
+          Viazovska
+        </span>
+        <span class="block text-[11px] sm:text-xs uppercase tracking-[0.25em] text-neutral-500 mt-1">
+          creative smm & visual identity
+        </span>
+      </div>
+
+      <!-- Second Pink Highlight Bar (Right-aligned like Slide 1) -->
+      <div class="self-end sm:mr-8 md:mr-16 mt-6 sm:mt-8">
+        <div class="inline-block bg-zinePink px-4 sm:px-7 py-2 sm:py-3 rounded-sm shadow-xs">
+          <p class="text-2xl sm:text-4xl md:text-5xl font-light tracking-tight text-zineBlack lowercase">
+            як формується стиль бренду?
+          </p>
+        </div>
+      </div>
+
+      <!-- Action Pills -->
+      <div class="mt-10 flex flex-wrap items-center justify-center gap-3 sm:gap-4">
+        <a href="#contact" class="px-6 py-3 rounded-full bg-zineBlack text-white text-sm font-normal hover:bg-neutral-800 transition flex items-center gap-2 shadow-md">
+          <span>обговорити проєкт</span>
+          <span>↗</span>
+        </a>
+        <a href="#fourth" class="px-6 py-3 rounded-full bg-white/90 border border-black/20 text-zineBlack text-sm font-light hover:bg-zinePink/40 transition">
+          дивитись кейси
+        </a>
+      </div>
+    </div>
+
+    <!-- Bottom Distressed Display Typography (Echoing "WHO am I" on Slide 1) -->
+    <div class="relative z-10 max-w-6xl mx-auto w-full pt-4 flex items-end justify-between overflow-hidden">
+      <div class="distressed-text text-5xl sm:text-7xl md:text-8xl leading-none select-none">
+        WHO am I / SMM
+      </div>
+      <div class="hidden sm:flex flex-col items-end text-[11px] text-neutral-500 font-mono">
+        <span>KYIV / WORLDWIDE</span>
+        <span>EST. 2026</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SECTION "first" — ОТОЧЕННЯ І СЕНСИ (Philosophy)
+  ========================================================== -->
+  <section id="first" class="relative py-20 sm:py-28 px-5 sm:px-10 max-w-6xl mx-auto border-b border-black/10">
+    
+    <!-- Top Section Header -->
+    <div class="flex items-start justify-between">
+      <h2 class="calligraphy-title text-7xl sm:text-9xl md:text-[135px] text-zineBlack -ml-3 sm:-ml-6">
+        first
+      </h2>
+      <span class="text-xs sm:text-sm font-light text-neutral-600 pt-3">поговоримо?</span>
+    </div>
+
+    <!-- Editorial Lowercase Text -->
+    <div class="mt-6 sm:mt-8 max-w-2xl">
+      <p class="text-lg sm:text-2xl font-light leading-relaxed text-zineBlack lowercase">
+        це ваше <strong class="font-semibold">оточення і dna бренду</strong>. де ви виросли, що бачите навколо, які сенси несете: мінімалізм чи зухвалий гранж, затишні кав’ярні чи глянцева естетика.
+      </p>
+    </div>
+
+    <!-- Interactive Zine Scrapbook Collage (4 overlapping editorial cards like Slide 2) -->
+    <div class="my-12 sm:my-16 relative">
+      <!-- Subtle decorative red thread SVG connecting collage cards -->
+      <svg class="hidden md:block absolute inset-0 w-full h-full pointer-events-none z-20" viewBox="0 0 1000 420" fill="none">
+        <path d="M 190 120 Q 380 260 510 180 T 820 240" stroke="#D9383A" stroke-width="1.5" stroke-dasharray="4 3" opacity="0.75"/>
+        <circle cx="190" cy="120" r="4" fill="#D9383A"/>
+        <circle cx="510" cy="180" r="4" fill="#D9383A"/>
+        <circle cx="820" cy="240" r="4" fill="#D9383A"/>
+      </svg>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-4 items-center">
+        <!-- Card 1 -->
+        <div class="zine-photo relative bg-white p-2 border border-black/10 shadow-md -rotate-2 rounded-sm">
+          <div class="tape-strip w-16 h-4 absolute -top-2 left-1/2 -translate-x-1/2 rotate-2 z-10"></div>
+          <img 
+            src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=600&q=80" 
+            alt="Editorial portrait"
+            onerror="this.src='https://placehold.co/400x450/f4c2e7/111111?text=DNA'"
+            class="w-full h-56 object-cover rounded-xs"
+          />
+          <p class="mt-2 text-[11px] font-light text-neutral-600 lowercase">01 / характер засновника</p>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="zine-photo relative bg-white p-2 border border-black/10 shadow-md rotate-1 sm:translate-y-6 rounded-sm">
+          <img 
+            src="https://images.unsplash.com/photo-1515378791036-0648a3ef77b2?auto=format&fit=crop&w=600&q=80" 
+            alt="Creative workspace"
+            onerror="this.src='https://placehold.co/400x450/eeeeee/111111?text=CONTENT'"
+            class="w-full h-56 object-cover rounded-xs"
+          />
+          <p class="mt-2 text-[11px] font-light text-neutral-600 lowercase">02 / атмосфера та деталі</p>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="zine-photo relative bg-white p-2 border border-black/10 shadow-md -rotate-1 sm:-translate-y-4 rounded-sm">
+          <div class="tape-strip w-14 h-4 absolute -top-2 right-6 -rotate-6 z-10"></div>
+          <img 
+            src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80" 
+            alt="Aesthetic visual"
+            onerror="this.src='https://placehold.co/400x450/f4c2e7/111111?text=MOOD'"
+            class="w-full h-56 object-cover rounded-xs"
+          />
+          <p class="mt-2 text-[11px] font-light text-neutral-600 lowercase">03 / візуальна мова</p>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="zine-photo relative bg-white p-2 border border-black/10 shadow-md rotate-2 sm:translate-y-4 rounded-sm">
+          <img 
+            src="https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?auto=format&fit=crop&w=600&q=80" 
+            alt="Filmmaking and photography"
+            onerror="this.src='https://placehold.co/400x450/eeeeee/111111?text=STORY'"
+            class="w-full h-56 object-cover rounded-xs"
+          />
+          <p class="mt-2 text-[11px] font-light text-neutral-600 lowercase">04 / живі емоції в кадрі</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Thesis & Signature -->
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-6 pt-4">
+      <p class="text-lg sm:text-2xl font-light leading-relaxed text-zineBlack max-w-2xl lowercase">
+        у соцмережах не працюють сухі шаблони. люди купують у людей — тому ми будуємо <strong class="font-semibold">особистість бренду</strong>, яку неможливо підробити.
+      </p>
+      <span class="viazovska-sign text-xl text-zineBlack self-end">Viazovska</span>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SECTION "second" — НАДИВЛЕНІСТЬ І ФІЛЬТР ТРЕНДІВ
+       (Interactive "Trend Filter" switcher inspired by Slides 3 & 4)
+  ========================================================== -->
+  <section id="second" class="relative py-20 sm:py-28 px-5 sm:px-10 max-w-6xl mx-auto border-b border-black/10 overflow-hidden">
+    
+    <!-- 3D Chrome Spiky Star SVG Accent (Inspired by Slide 4) -->
+    <svg class="animate-star w-36 h-36 sm:w-52 sm:h-52 absolute -left-10 top-56 opacity-90 pointer-events-none z-0" viewBox="0 0 200 200" fill="none">
+      <defs>
+        <radialGradient id="chromeGrad" cx="35%" cy="35%" r="65%">
+          <stop offset="0%" stop-color="#FFFFFF"/>
+          <stop offset="30%" stop-color="#D4D4D8"/>
+          <stop offset="65%" stop-color="#52525B"/>
+          <stop offset="90%" stop-color="#E4E4E7"/>
+          <stop offset="100%" stop-color="#18181B"/>
+        </radialGradient>
+      </defs>
+      <polygon points="100,5 116,74 185,35 130,90 195,115 126,118 165,185 105,132 75,195 82,126 15,155 72,102 10,70 80,82" fill="url(#chromeGrad)" stroke="#71717A" stroke-width="0.5"/>
+    </svg>
+
+    <div class="relative z-10 flex items-start justify-between">
+      <h2 class="calligraphy-title text-7xl sm:text-9xl md:text-[135px] text-zineBlack -ml-2 sm:-ml-4">
+        second
+      </h2>
+      <span class="text-xs sm:text-sm font-light text-neutral-600 pt-3">поговоримо?</span>
+    </div>
+
+    <div class="relative z-10 mt-6 sm:mt-8 max-w-2xl">
+      <p class="text-lg sm:text-2xl font-light leading-relaxed text-zineBlack lowercase">
+        надивленість і тренди. я беру ідеї не лише з pinterest, а й з <strong class="font-semibold">кіно, книг, музики та вуличної культури</strong>. головне — не копіювати сліпо, а пропускати все через власний фільтр.
+      </p>
+    </div>
+
+    <!-- Interactive "Viazovska Filter" Comparison Widget -->
+    <div class="relative z-10 my-12 bg-neutral-50 border border-black/15 rounded-2xl p-6 sm:p-10 shadow-xs">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-black/10">
+        <div>
+          <span class="inline-block bg-zinePink px-3 py-1 text-xs font-medium rounded-sm mb-2">інтерактив • перевір підхід</span>
+          <h3 class="text-xl sm:text-2xl font-light lowercase">як працює мій авторський фільтр у smm?</h3>
+        </div>
+        
+        <!-- Interactive Toggle Buttons -->
+        <div class="inline-flex rounded-full bg-white p-1 border border-black/15 self-start">
+          <button 
+            id="btn-generic" 
+            onclick="setFilterMode('generic')" 
+            class="px-4 py-2 rounded-full text-xs sm:text-sm font-light transition cursor-pointer text-neutral-600 hover:text-black"
+          >
+            звичайний smm
+          </button>
+          <button 
+            id="btn-viazovska" 
+            onclick="setFilterMode('viazovska')" 
+            class="px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition cursor-pointer bg-zinePink text-zineBlack shadow-xs"
+          >
+            фільтр viazovska ✦
+          </button>
+        </div>
+      </div>
+
+      <!-- Dynamic Content Display -->
+      <div id="filter-content" class="mt-8 grid grid-cols-1 md:grid-cols-3 gap-6 transition-opacity duration-300">
+        <!-- Populated by JS on load -->
+      </div>
+    </div>
+
+    <div class="relative z-10 flex flex-col sm:flex-row sm:items-end justify-between gap-6">
+      <p class="text-lg sm:text-2xl font-light leading-relaxed text-zineBlack max-w-2xl lowercase">
+        «а якщо речі, які надихають мій бренд, абсолютно біполярні?» — супер. саме на стику контрастів народжується <strong class="font-semibold">впізнаваний стиль</strong>.
+      </p>
+      <span class="viazovska-sign text-xl text-zineBlack self-end">Viazovska</span>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SECTION "third" — ПОСЛУГИ ТА ФОРМАТИ СПІВПРАЦІ
+       (Inspired by Slide 5 & 6)
+  ========================================================== -->
+  <section id="third" class="relative py-20 sm:py-28 px-5 sm:px-10 max-w-6xl mx-auto border-b border-black/10">
+    
+    <div class="flex items-start justify-between">
+      <h2 class="calligraphy-title text-7xl sm:text-9xl md:text-[135px] text-zineBlack -ml-2 sm:-ml-4">
+        third
+      </h2>
+      <span class="text-xs sm:text-sm font-light text-neutral-600 pt-3">поговоримо?</span>
+    </div>
+
+    <div class="mt-6 max-w-2xl">
+      <p class="text-lg sm:text-2xl font-light leading-relaxed text-zineBlack lowercase">
+        <strong class="font-semibold">практика та формати роботи.</strong> чим ширший ваш погляд, тим менше кордонів. обирайте формат, який зараз підсилить ваш проєкт:
+      </p>
+    </div>
+
+    <!-- Zine Service Cards Grid -->
+    <div class="mt-12 grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+      
+      <!-- Service 1 -->
+      <div class="group relative bg-white border border-black/15 hover:border-black rounded-2xl p-6 sm:p-8 transition-all hover:shadow-lg flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between gap-2 mb-4">
+            <span class="bg-zinePink px-3 py-1 text-xs font-medium rounded-sm">01 / старт та база</span>
+            <span class="font-mono text-xs text-neutral-500">від $350</span>
+          </div>
+          <h3 class="text-2xl sm:text-3xl font-light lowercase mb-3 group-hover:underline decoration-zinePink decoration-4 underline-offset-4">
+            візуальна концепція & упакування
+          </h3>
+          <p class="text-sm sm:text-base font-light text-neutral-700 leading-relaxed lowercase mb-6">
+            розбираємо dna бренду, збираємо мудборд, підбираємо шрифти, кольори, tone of voice та оформлюємо стрічку на 12–15 постів, яка закохує з першого скролу.
+          </p>
+        </div>
+        <div class="pt-4 border-t border-black/10 flex items-center justify-between">
+          <span class="text-xs text-neutral-500 font-light">термін: 7–10 днів</span>
+          <button onclick="selectService('Візуальна концепція & упакування')" class="px-4 py-2 rounded-full bg-zineBlack text-white text-xs hover:bg-zinePink hover:text-zineBlack transition cursor-pointer">
+            обрати формат →
+          </button>
+        </div>
+      </div>
+
+      <!-- Service 2 -->
+      <div class="group relative bg-white border border-black/15 hover:border-black rounded-2xl p-6 sm:p-8 transition-all hover:shadow-lg flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between gap-2 mb-4">
+            <span class="bg-zinePink px-3 py-1 text-xs font-medium rounded-sm">02 / full-time занурення</span>
+            <span class="font-mono text-xs text-neutral-500">від $700 / міс</span>
+          </div>
+          <h3 class="text-2xl sm:text-3xl font-light lowercase mb-3 group-hover:underline decoration-zinePink decoration-4 underline-offset-4">
+            комплексне ведення instagram / tiktok
+          </h3>
+          <p class="text-sm sm:text-base font-light text-neutral-700 leading-relaxed lowercase mb-6">
+            повний цикл: стратегія, контент-план, сторітелінг у stories, сценарії та монтаж reels, копірайтинг і регулярна аналітика без «постів заради постів».
+          </p>
+        </div>
+        <div class="pt-4 border-t border-black/10 flex items-center justify-between">
+          <span class="text-xs text-neutral-500 font-light">щомісячний супровід</span>
+          <button onclick="selectService('Комплексне ведення Instagram / TikTok')" class="px-4 py-2 rounded-full bg-zineBlack text-white text-xs hover:bg-zinePink hover:text-zineBlack transition cursor-pointer">
+            обрати формат →
+          </button>
+        </div>
+      </div>
+
+      <!-- Service 3 -->
+      <div class="group relative bg-white border border-black/15 hover:border-black rounded-2xl p-6 sm:p-8 transition-all hover:shadow-lg flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between gap-2 mb-4">
+            <span class="bg-zinePink px-3 py-1 text-xs font-medium rounded-sm">03 / зйомка & естетика</span>
+            <span class="font-mono text-xs text-neutral-500">від $250</span>
+          </div>
+          <h3 class="text-2xl sm:text-3xl font-light lowercase mb-3 group-hover:underline decoration-zinePink decoration-4 underline-offset-4">
+            контент-зйомка та арт-дирекшн
+          </h3>
+          <p class="text-sm sm:text-base font-light text-neutral-700 leading-relaxed lowercase mb-6">
+            від ідеї та референсів до готового банку фото і вертикальних відео. знімаю на камеру та iphone з живим світлом, реквізитом і кіношним настроєм.
+          </p>
+        </div>
+        <div class="pt-4 border-t border-black/10 flex items-center justify-between">
+          <span class="text-xs text-neutral-500 font-light">київ або дистанційний продюсинг</span>
+          <button onclick="selectService('Контент-зйомка та арт-дирекшн')" class="px-4 py-2 rounded-full bg-zineBlack text-white text-xs hover:bg-zinePink hover:text-zineBlack transition cursor-pointer">
+            обрати формат →
+          </button>
+        </div>
+      </div>
+
+      <!-- Service 4 -->
+      <div class="group relative bg-white border border-black/15 hover:border-black rounded-2xl p-6 sm:p-8 transition-all hover:shadow-lg flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between gap-2 mb-4">
+            <span class="bg-zinePink px-3 py-1 text-xs font-medium rounded-sm">04 / точковий апгрейд</span>
+            <span class="font-mono text-xs text-neutral-500">$120</span>
+          </div>
+          <h3 class="text-2xl sm:text-3xl font-light lowercase mb-3 group-hover:underline decoration-zinePink decoration-4 underline-offset-4">
+            консультація / розбір профілю
+          </h3>
+          <p class="text-sm sm:text-base font-light text-neutral-700 leading-relaxed lowercase mb-6">
+            1.5 години чесного розбору вашого акаунту: що гальмує охоплення, як освіжити візуал, які рубрики запустити та як знайти свій голос без вигорання.
+          </p>
+        </div>
+        <div class="pt-4 border-t border-black/10 flex items-center justify-between">
+          <span class="text-xs text-neutral-500 font-light">онлайн-дзвінок + pdf-конспект</span>
+          <button onclick="selectService('Консультація / розбір профілю')" class="px-4 py-2 rounded-full bg-zineBlack text-white text-xs hover:bg-zinePink hover:text-zineBlack transition cursor-pointer">
+            обрати формат →
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SECTION "fourth" — КЕЙСИ / СКРАПБУК ПРОЄКТІВ
+  ========================================================== -->
+  <section id="fourth" class="relative py-20 sm:py-28 px-5 sm:px-10 max-w-6xl mx-auto border-b border-black/10">
+    
+    <div class="flex items-start justify-between">
+      <h2 class="calligraphy-title text-7xl sm:text-9xl md:text-[135px] text-zineBlack -ml-2 sm:-ml-4">
+        fourth
+      </h2>
+      <span class="text-xs sm:text-sm font-light text-neutral-600 pt-3">поговоримо?</span>
+    </div>
+
+    <div class="mt-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+      <p class="text-lg sm:text-2xl font-light leading-relaxed text-zineBlack max-w-2xl lowercase">
+        <strong class="font-semibold">саме в роботі стиль стає видимим.</strong> натискайте на колажі проєктів, щоб подивитися цифри, завдання та візуальну трансформацію.
+      </p>
+      
+      <!-- Barcode Graphic Accent (Inspired by Slide 6) -->
+      <div class="hidden sm:flex flex-col items-end opacity-80">
+        <div class="h-10 w-36 bg-[repeating-linear-gradient(90deg,#111,#111_2px,transparent_2px,transparent_4px,#111_4px,#111_5px,transparent_5px,transparent_8px)]"></div>
+        <span class="font-mono text-[10px] tracking-widest mt-1">7 471926 950524</span>
+      </div>
+    </div>
+
+    <!-- Interactive Cases Scrapbook Grid -->
+    <div class="mt-12 grid grid-cols-1 md:grid-cols-3 gap-8">
+      
+      <!-- Case 1 -->
+      <article onclick="openCaseModal(0)" class="group cursor-pointer bg-white border border-black/15 rounded-2xl p-4 shadow-xs hover:shadow-xl transition-all hover:-translate-y-1">
+        <div class="relative overflow-hidden rounded-xl h-64 mb-4">
+          <img 
+            src="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?auto=format&fit=crop&w=700&q=80" 
+            alt="Slow Fashion Brand Case"
+            onerror="this.src='https://placehold.co/600x500/f4c2e7/111111?text=CASE+01'"
+            class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+          />
+          <span class="absolute top-3 left-3 bg-zinePink px-3 py-1 text-xs font-medium rounded-sm">fashion / шоурум</span>
+        </div>
+        <div class="flex items-center justify-between mb-2">
+          <h3 class="text-xl font-medium lowercase">kolo.studio — локальний бренд одягу</h3>
+          <span class="text-sm group-hover:translate-x-1 transition">↗</span>
+        </div>
+        <p class="text-sm font-light text-neutral-600 lowercase mb-4">
+          перезібрали візуал з каталожних фото у кіношний зін-формат та запустили серію reels.
+        </p>
+        <div class="flex flex-wrap gap-2 text-xs font-mono">
+          <span class="px-2.5 py-1 bg-neutral-100 rounded-md">+310% охоплень</span>
+          <span class="px-2.5 py-1 bg-zinePink/40 rounded-md">48 продажів з reels</span>
+        </div>
+      </article>
+
+      <!-- Case 2 -->
+      <article onclick="openCaseModal(1)" class="group cursor-pointer bg-white border border-black/15 rounded-2xl p-4 shadow-xs hover:shadow-xl transition-all hover:-translate-y-1">
+        <div class="relative overflow-hidden rounded-xl h-64 mb-4">
+          <img 
+            src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=700&q=80" 
+            alt="Specialty Coffee Case"
+            onerror="this.src='https://placehold.co/600x500/eeeeee/111111?text=CASE+02'"
+            class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+          />
+          <span class="absolute top-3 left-3 bg-zinePink px-3 py-1 text-xs font-medium rounded-sm">gastro / кав’ярня</span>
+        </div>
+        <div class="flex items-center justify-between mb-2">
+          <h3 class="text-xl font-medium lowercase">tysto & kava — міська кав’ярня</h3>
+          <span class="text-sm group-hover:translate-x-1 transition">↗</span>
+        </div>
+        <p class="text-sm font-light text-neutral-600 lowercase mb-4">
+          відмовились від стокових банерів на користь живих сторітелінгів про команду та гостей.
+        </p>
+        <div class="flex flex-wrap gap-2 text-xs font-mono">
+          <span class="px-2.5 py-1 bg-neutral-100 rounded-md">+1 850 підписників</span>
+          <span class="px-2.5 py-1 bg-zinePink/40 rounded-md">ER 9.4%</span>
+        </div>
+      </article>
+
+      <!-- Case 3 -->
+      <article onclick="openCaseModal(2)" class="group cursor-pointer bg-white border border-black/15 rounded-2xl p-4 shadow-xs hover:shadow-xl transition-all hover:-translate-y-1">
+        <div class="relative overflow-hidden rounded-xl h-64 mb-4">
+          <img 
+            src="https://images.unsplash.com/photo-1616627561839-074385245ff6?auto=format&fit=crop&w=700&q=80" 
+            alt="Ceramic & Home Decor Case"
+            onerror="this.src='https://placehold.co/600x500/f4c2e7/111111?text=CASE+03'"
+            class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+          />
+          <span class="absolute top-3 left-3 bg-zinePink px-3 py-1 text-xs font-medium rounded-sm">art / кераміка</span>
+        </div>
+        <div class="flex items-center justify-between mb-2">
+          <h3 class="text-xl font-medium lowercase">forma.clay — майстерня кераміки</h3>
+          <span class="text-sm group-hover:translate-x-1 transition">↗</span>
+        </div>
+        <p class="text-sm font-light text-neutral-600 lowercase mb-4">
+          створили тактильний візуал, ASMR-відео процесу ліплення та вихід на європейську аудиторію.
+        </p>
+        <div class="flex flex-wrap gap-2 text-xs font-mono">
+          <span class="px-2.5 py-1 bg-neutral-100 rounded-md">sold out за 2 дні</span>
+          <span class="px-2.5 py-1 bg-zinePink/40 rounded-md">45k переглядів</span>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- =========================================================
+       FOOTER / CONTACT SECTION ("хух.. утомилась" — Slide 7)
+  ========================================================== -->
+  <footer id="contact" class="relative py-20 sm:py-28 px-5 sm:px-10 max-w-6xl mx-auto overflow-hidden">
+    
+    <!-- Right-side Pink ASCII Art Pattern (Echoing Slide 7) -->
+    <pre aria-hidden="true" class="ascii-pink-bg hidden md:block absolute bottom-8 right-0 text-xs opacity-70 text-right z-0">
+      .:'  '::.  .::'
+    .::' .::'  .::'  ..
+  .::' .::'  .::'  .::::.
+ ::'  ::'   ::'   ::'  '::
+::   ::    ::    ::     ::
+::.  '::.  '::.  '::. .::'
+ '::.  '::.  '::.  '::::'
+    </pre>
+
+    <div class="relative z-10 flex items-start justify-between">
+      <div>
+        <h2 class="calligraphy-title text-7xl sm:text-9xl text-zineBlack">
+          хух..
+        </h2>
+        <p class="text-lg sm:text-xl font-light text-neutral-700 -mt-1 ml-12 sm:ml-24 lowercase">
+          пора знайомитись
+        </p>
+      </div>
+      <span class="text-xs sm:text-sm font-light text-neutral-600 pt-3">поговоримо?</span>
+    </div>
+
+    <div class="relative z-10 mt-10 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+      
+      <!-- Left Column: Manifesto Thesis from Slide 7 -->
+      <div class="lg:col-span-5 space-y-6">
+        <p class="text-xl sm:text-2xl font-light leading-relaxed text-zineBlack lowercase">
+          <strong class="font-semibold">власний стиль — це ВИ.</strong> не бійтеся бути різними й не ставайте заручниками нудних шаблонів.
+        </p>
+        <p class="text-base sm:text-lg font-light leading-relaxed text-neutral-700 lowercase">
+          якщо ви готові пропускати тренди через <strong class="font-semibold text-zineBlack">власний фільтр</strong> і перетворювати соцмережі на живий арт-простір свого бренду — пишіть, побалакаємо про ваш проєкт.
+        </p>
+
+        <!-- Direct Social Links -->
+        <div class="pt-4 flex flex-wrap gap-3">
+          <a href="https://t.me/" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-full border border-black/20 hover:bg-zinePink transition text-sm font-light">
+            telegram ↗
+          </a>
+          <a href="https://instagram.com/" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-full border border-black/20 hover:bg-zinePink transition text-sm font-light">
+            instagram ↗
+          </a>
+        </div>
+      </div>
+
+      <!-- Right Column: Interactive Zine Contact Brief Form -->
+      <div class="lg:col-span-7 bg-white/95 border border-black/15 rounded-2xl p-6 sm:p-8 shadow-sm">
+        <form id="contact-form" onsubmit="handleFormSubmit(event)" class="space-y-5">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div>
+              <label for="name" class="block text-xs font-light text-neutral-600 mb-1.5 lowercase">як до вас звертатись?</label>
+              <input 
+                type="text" 
+                id="name" 
+                required
+                placeholder="ваше ім’я" 
+                class="w-full px-4 py-3 rounded-xl border border-black/15 focus:border-black focus:outline-none text-sm font-light bg-neutral-50/50"
+              />
+            </div>
+            <div>
+              <label for="handle" class="block text-xs font-light text-neutral-600 mb-1.5 lowercase">нік в instagram або telegram</label>
+              <input 
+                type="text" 
+                id="handle" 
+                required
+                placeholder="@your_brand" 
+                class="w-full px-4 py-3 rounded-xl border border-black/15 focus:border-black focus:outline-none text-sm font-light bg-neutral-50/50"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label for="service-select" class="block text-xs font-light text-neutral-600 mb-1.5 lowercase">який формат цікавить?</label>
+            <select 
+              id="service-select" 
+              class="w-full px-4 py-3 rounded-xl border border-black/15 focus:border-black focus:outline-none text-sm font-light bg-neutral-50/50 lowercase"
+            >
+              <option value="Візуальна концепція & упакування">01. візуальна концепція & упакування</option>
+              <option value="Комплексне ведення Instagram / TikTok">02. комплексне ведення instagram / tiktok</option>
+              <option value="Контент-зйомка та арт-дирекшн">03. контент-зйомка та арт-дирекшн</option>
+              <option value="Консультація / розбір профілю">04. консультація / розбір профілю</option>
+              <option value="Індивідуальний запит">інше — хочеться просто побалакати</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="message" class="block text-xs font-light text-neutral-600 mb-1.5 lowercase">кілька слів про ваш бренд або запит</label>
+            <textarea 
+              id="message" 
+              rows="3" 
+              placeholder="розкажіть, чим займаєтесь і який вайб хочете створити..."
+              class="w-full px-4 py-3 rounded-xl border border-black/15 focus:border-black focus:outline-none text-sm font-light bg-neutral-50/50"
+            ></textarea>
+          </div>
+
+          <button type="submit" class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-zineBlack text-white text-sm font-normal hover:bg-zinePink hover:text-zineBlack transition cursor-pointer shadow-sm">
+            надіслати заявку ✦
+          </button>
+
+          <!-- Inline Notification Message Box (No alert()) -->
+          <div id="form-feedback" class="hidden p-4 rounded-xl bg-zinePink/50 border border-zinePink text-sm font-light text-zineBlack lowercase"></div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Bottom "Yours Viazovska" Sign-off (Exact tribute to Slide 7) -->
+    <div class="relative z-10 mt-20 pt-8 border-t border-black/10 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="text-xs font-light text-neutral-500 lowercase">
+        © 2026 viazovska smm zine. створено з любов’ю до візуальних сенсів.
+      </div>
+      <div class="flex items-baseline gap-2">
+        <span class="text-base sm:text-lg font-light text-neutral-700">Yours</span>
+        <span class="viazovska-sign text-3xl sm:text-4xl text-zineBlack">Viazovska</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       CASE STUDY MODAL DRAWER
+  ========================================================== -->
+  <div id="case-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-black/40 backdrop-blur-xs">
+    <div class="bg-white border border-black/20 rounded-2xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl relative max-h-[90vh] overflow-y-auto">
+      <button onclick="closeCaseModal()" aria-label="Закрити" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-neutral-100 hover:bg-zinePink flex items-center justify-center text-sm transition cursor-pointer">
+        ✕
+      </button>
+      
+      <span id="modal-tag" class="inline-block bg-zinePink px-3 py-1 text-xs font-medium rounded-sm mb-3"></span>
+      <h3 id="modal-title" class="text-2xl sm:text-3xl font-light lowercase mb-4"></h3>
+      
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 my-5">
+        <div class="bg-neutral-50 p-4 rounded-xl border border-black/10">
+          <span class="text-xs font-mono text-neutral-500 block mb-1">БУЛО (ДО):</span>
+          <p id="modal-before" class="text-sm font-light text-neutral-700 lowercase"></p>
+        </div>
+        <div class="bg-zinePink/25 p-4 rounded-xl border border-zinePink">
+          <span class="text-xs font-mono text-zineBlack block mb-1">СТАЛО (ПІСЛЯ):</span>
+          <p id="modal-after" class="text-sm font-light text-zineBlack lowercase"></p>
+        </div>
+      </div>
+
+      <div class="my-5">
+        <h4 class="text-xs font-mono uppercase tracking-wider text-neutral-500 mb-2">що саме зробили:</h4>
+        <ul id="modal-steps" class="space-y-2 text-sm font-light text-neutral-800 lowercase list-disc list-inside"></ul>
+      </div>
+
+      <div class="pt-4 border-t border-black/10 flex flex-wrap items-center justify-between gap-4">
+        <div id="modal-metrics" class="flex flex-wrap gap-2"></div>
+        <button onclick="closeCaseModalAndBook()" class="px-5 py-2.5 rounded-full bg-zineBlack text-white text-xs hover:bg-zinePink hover:text-zineBlack transition cursor-pointer">
+          хочу так само →
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       JAVASCRIPT INTERACTIVITY
+  ========================================================== -->
+  <script>
+    // 1. Trend Filter Comparison Switcher ("second" section)
+    const filterModes = {
+      viazovska: [
+        {
+          badge: 'візуал та стрічка',
+          title: 'живий колаж та атмосфера',
+          desc: 'поєднуємо плівкові кадри, типографіку з характером і деталі життя бренду. стрічку хочеться розглядати як улюблений журнал.'
+        },
+        {
+          badge: 'тексти та сенси',
+          title: 'чесний діалог без канцеляризмів',
+          desc: 'пишемо живою мовою, ставимо влучні запитання аудиторії та транслюємо цінності засновника замість сухих продажів «в лоб».'
+        },
+        {
+          badge: 'робота з трендами',
+          title: 'адаптація через свій фільтр',
+          desc: 'беремо вірусний звук або формат reels, але наповнюємо його естетикою та гумором саме вашого проєкту.'
+        }
+      ],
+      generic: [
+        {
+          badge: 'візуал та стрічка',
+          title: 'однакові «вилизані» шаблони',
+          desc: 'стрічка, яка виглядає як у десятків конкурентів: стокові фони, випадкові шрифти і нуль емоційного зв’язку.'
+        },
+        {
+          badge: 'тексти та сенси',
+          title: 'шаблонні прогріви та кліше',
+          desc: 'тексти, написані «для алгоритму», які глядач прогортає за 0.5 секунди, бо не відчуває за ними живої людини.'
+        },
+        {
+          badge: 'робота з трендами',
+          title: 'сліпе копіювання всіх підряд',
+          desc: 'гонка за кожним мікротрендом, через яку бренд втрачає власне обличчя і перетворюється на хаос.'
+        }
+      ]
+    };
+
+    function setFilterMode(mode) {
+      const container = document.getElementById('filter-content');
+      const btnGeneric = document.getElementById('btn-generic');
+      const btnViazovska = document.getElementById('btn-viazovska');
+
+      if (mode === 'viazovska') {
+        btnViazovska.className = 'px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition cursor-pointer bg-zinePink text-zineBlack shadow-xs';
+        btnGeneric.className = 'px-4 py-2 rounded-full text-xs sm:text-sm font-light transition cursor-pointer text-neutral-600 hover:text-black';
+      } else {
+        btnGeneric.className = 'px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition cursor-pointer bg-zineBlack text-white shadow-xs';
+        btnViazovska.className = 'px-4 py-2 rounded-full text-xs sm:text-sm font-light transition cursor-pointer text-neutral-600 hover:text-black';
+      }
+
+      container.style.opacity = '0';
+      setTimeout(() => {
+        const items = filterModes[mode];
+        container.innerHTML = items.map(item => `
+          <div class="bg-white p-5 rounded-xl border border-black/10 flex flex-col justify-between">
+            <div>
+              <span class="inline-block text-[11px] font-mono px-2.5 py-0.5 rounded-sm ${mode === 'viazovska' ? 'bg-zinePink/70 text-zineBlack' : 'bg-neutral-200 text-neutral-700'} mb-3">
+                ${item.badge}
+              </span>
+              <h4 class="text-lg font-medium lowercase mb-2">${item.title}</h4>
+              <p class="text-sm font-light text-neutral-600 leading-relaxed lowercase">${item.desc}</p>
+            </div>
+          </div>
+        `).join('');
+        container.style.opacity = '1';
+      }, 150);
+    }
+
+    // 2. Service Selection -> Scroll to Form & Pre-select
+    function selectService(serviceName) {
+      const selectEl = document.getElementById('service-select');
+      const contactSection = document.getElementById('contact');
+      
+      for (let i = 0; i < selectEl.options.length; i++) {
+        if (selectEl.options[i].value === serviceName) {
+          selectEl.selectedIndex = i;
+          break;
+        }
+      }
+
+      contactSection.scrollIntoView({ behavior: 'smooth' });
+      setTimeout(() => {
+        document.getElementById('name').focus();
+      }, 600);
+    }
+
+    // 3. Case Study Modal Logic
+    const casesData = [
+      {
+        tag: 'fashion / шоурум',
+        title: 'kolo.studio — локальний бренд одягу',
+        before: 'однотипні фото речей на вішаку, низьке залучення у stories та продажі лише через таргетовану рекламу.',
+        after: 'цілісна візуальна естетика в стилі indie-журналу, впізнаваний tone of voice та стабільний органічний потік замовлень у direct.',
+        steps: [
+          'розробили візуальний гайдбук і провели 2 зйомки на вулицях києва',
+          'запустили серію стилізацій «одна річ — 4 настрої» у reels',
+          'перебудували структуру stories через особистість дизайнера бренду'
+        ],
+        metrics: ['+310% охоплень за 2 місяці', '48 продажів з органічних reels', '+1 200 цільових підписників']
+      },
+      {
+        tag: 'gastro / кав’ярня',
+        title: 'tysto & kava — міська кав’ярня',
+        before: 'хаотичні пости раз на тиждень, відсутність єдиного настрою та слабка впізнаваність серед локальної аудиторії.',
+        after: 'тепле ком’юніті постійних гостей, які самі відмічають заклад у сторіз і приходять на сезонні дропи випічки.',
+        steps: [
+          'створили фірмові шаблон-стікери та серію міні-історій про команду бариста',
+          'зняли естетичні макро-відео приготування фільтру та круасанів',
+          'запустили інтерактивну рубрику рекомендацій книг і музики від кав’ярні'
+        ],
+        metrics: ['+1 850 підписників з міста', 'ER 9.4% (середня залученість)', 'черга на вихідні дропи']
+      },
+      {
+        tag: 'art / кераміка',
+        title: 'forma.clay — майстерня кераміки',
+        before: 'красивий продукт, але сухий опис товарів без передачі тактильності, ручної праці та філософії майстерні.',
+        after: 'естетика, що закохує з першого погляду, повний солд-аут нової колекції за 48 годин після анонсу.',
+        steps: [
+          'зробили акцент на ASMR-процесі роботи з глиною та звуках майстерні',
+          'адаптували візуал та описи двома мовами для виходу на ринок ЄС',
+          'оформили хайлайтс як міні-каталог з історією кожної серії'
+        ],
+        metrics: ['sold out колекції за 2 дні', '45k переглядів на ключовому reels', '+40% замовлень з європи']
+      }
+    ];
+
+    function openCaseModal(index) {
+      const data = casesData[index];
+      document.getElementById('modal-tag').textContent = data.tag;
+      document.getElementById('modal-title').textContent = data.title;
+      document.getElementById('modal-before').textContent = data.before;
+      document.getElementById('modal-after').textContent = data.after;
+      
+      document.getElementById('modal-steps').innerHTML = data.steps
+        .map(step => `<li>${step}</li>`)
+        .join('');
+
+      document.getElementById('modal-metrics').innerHTML = data.metrics
+        .map(m => `<span class="px-2.5 py-1 bg-zinePink/50 rounded-md text-xs font-mono">${m}</span>`)
+        .join('');
+
+      const modal = document.getElementById('case-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeCaseModal() {
+      const modal = document.getElementById('case-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function closeCaseModalAndBook() {
+      closeCaseModal();
+      document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // Close modal on outside click
+    document.getElementById('case-modal').addEventListener('click', function(e) {
+      if (e.target === this) closeCaseModal();
+    });
+
+    // 4. Form Submission Handler (Friendly Zine Feedback Box)
+    function handleFormSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const handle = document.getElementById('handle').value.trim();
+      const service = document.getElementById('service-select').value;
+      const feedback = document.getElementById('form-feedback');
+
+      // textContent / DOM nodes instead of innerHTML — user input is never parsed as HTML
+      feedback.textContent = '';
+      const strong = document.createElement('strong');
+      strong.textContent = name;
+      feedback.append(
+        'дякую, ', strong,
+        `! я отримала твій запит щодо формату «${service}» і скоро напишу тобі в директ (${handle}), щоб побалакати детальніше ✦`
+      );
+      feedback.classList.remove('hidden');
+      e.target.reset();
+    }
+
+    // Initialize default state on load
+    window.addEventListener('DOMContentLoaded', () => {
+      setFilterMode('viazovska');
+    });
+  </script>
+</body>
+</html>
